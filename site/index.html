@@ -403,10 +403,6 @@ main,footer,header nav,.bar{transition:opacity .22s,background-color .35s,border
 @media(max-width:420px){.logo{font-size:20px}.tools{gap:6px}.ic,.burger{width:44px;height:44px}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){animation:reveal .7s ease-in-out}
-.switching header{view-transition-name:hdr}
-::view-transition-group(hdr){animation:none}
-::view-transition-old(hdr),::view-transition-new(hdr){animation:none;mix-blend-mode:normal}
-::view-transition-new(hdr){animation:reveal .7s ease-in-out}
 @keyframes reveal{from{clip-path:circle(0 at var(--vx,90%) var(--vy,6%))}to{clip-path:circle(150% at var(--vx,90%) var(--vy,6%))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::details-content,::backdrop{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 
@@ -1304,7 +1300,9 @@ document.fonts.ready.then(movePills);addEventListener('resize',movePills);$$('[d
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>';
 function theme(t){root.dataset.theme=t;const b=$('#themeBtn');b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label',t==='dark'?'Увімкнути світлу тему':'Увімкнути темну тему')}
 theme(store.get('nd_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-function swap(fn,from){if(calm||!document.startViewTransition||from.closest('dialog'))return fn();const q=from.getBoundingClientRect();root.style.setProperty('--vx',q.left+q.width/2+'px');root.style.setProperty('--vy',q.top+q.height/2+'px');root.classList.add('switching');document.startViewTransition(fn).finished.finally(()=>root.classList.remove('switching'))}
+// приклеєна (sticky) шапка на час переходу стає fixed: інакше на частині пристроїв вона зникає з кадру
+function pinHeader(){const h=$('header');if(h.style.position||h.getBoundingClientRect().top>0.5)return()=>{};const gap=el('div');gap.style.height=h.offsetHeight+'px';h.after(gap);Object.assign(h.style,{position:'fixed',top:'0',left:'0',right:'0'});return()=>{h.style.position=h.style.top=h.style.left=h.style.right='';gap.remove()}}
+function swap(fn,from){if(calm||!document.startViewTransition||from.closest('dialog'))return fn();const q=from.getBoundingClientRect();root.style.setProperty('--vx',q.left+q.width/2+'px');root.style.setProperty('--vy',q.top+q.height/2+'px');root.classList.add('switching');const unpin=pinHeader();document.startViewTransition(fn).finished.finally(()=>{unpin();root.classList.remove('switching')})}
 $('#themeBtn').onclick=e=>{const t=root.dataset.theme==='dark'?'light':'dark';store.set('nd_theme',t);swap(()=>theme(t),e.currentTarget)};
 const PALS=[['voloshka','Волошкова','фірмовий синій клініки',['#2b3fa8','#819de8','#c92863']],['smereka','Смерекова','спокій і природа',['#1f6b4f','#8fcdae','#b04c12']],['more','Бірюзова','свіжість і чистота',['#0b6b78','#7fd0d8','#bc3650']],['ozhyna','Ожинова','яскраво й незвично',['#6b2d7a','#cd9edb','#bd2d69']]];
 function palette(p){root.dataset.pal=p;$$('#pals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))}
