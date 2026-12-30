@@ -1,0 +1,8 @@
+node_modules/
+namnyak-concept.html
+namnyak-site.zip
+i18n.gen.js
+404.png
+*.pyc
+site/*.txt
+!site/robots.txt
