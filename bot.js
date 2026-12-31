@@ -114,25 +114,6 @@ const T={
   unknown:`Не впевнений, що правильно зрозумів. Напишіть трохи інакше, оберіть тему нижче або зателефонуйте: ${PHONE}.`,
   sinus:`Так, клініка робить синус-ліфтинг і гінгівопластику. Ціни на сайті не вказані, уточніть: ${PHONE}.`,health:`Обов’язково скажіть про це лікарю ще до лікування. Зателефонуйте, щоб обговорити: ${PHONE}.`,smile:`Для гарної усмішки є чистка, відбілювання, вініри, брекети та скайси. Що вам ближче?`,
   b:{book:'Записатися',call:'Подзвонити',map1:'Маршрут: Верхнє Водяне',map2:'Маршрут: Тячів',tg:'Telegram',price:'Ціни',pain:'Болить зуб',addr:'Адреси',clean:'Чистка',fill:'Пломба',impl:'Імплант',rem:'Видалення',braces:'Брекети',crown:'Коронка'}},
- ru:{cur:'грн',hi:'Здравствуйте! Чем помочь: цены, запись, адреса или что-то болит?',thx:'Пожалуйста! Если будут вопросы, пишите.',bye:'До встречи! Хорошего дня.',
-  emergency:'Это может быть опасно. Звоните 103 прямо сейчас, не ждите ответа в чате.',
-  meds:`Лекарства и дозы я не подсказываю: это решает врач или фармацевт. Позвоните нам: ${PHONE}. Если трудно дышать или глотать, звоните 103.`,
-  pain:`Сочувствую. Диагноз в чате поставить нельзя, нужен осмотр. Лучше позвонить: ${PHONE}. Если отекло лицо или поднялась температура, не откладывайте.`,
-  fear:'Это нормально, вы не одни. В клинике есть поверхностная седация закисью азота, а подойдёт ли она вам, скажет врач.',
-  kids:'Да, детей принимают детские стоматологи: Вахламова Дарья Александровна и Попович Селия Васильевна.',
-  address:'У нас два филиала:\n• Верхнее Водяное, ул. Центральная, 3\n• Тячев, ул. Пруницы Андрея, 28, ЖК Skay Citi',
-  hours:`График работы на сайте не указан, лучше уточнить: ${PHONE}.`,
-  book:'Нажмите кнопку ниже: выберете филиал, врача и удобное время.',
-  phone:`Администратор: ${PHONE}. Также можно написать в Telegram.`,
-  doctors:'Наши врачи:\n• Намняк Иван Иванович: главный врач, хирург-имплантолог\n• Намняк Андриана Михайловна: ортодонт\n• Кицера Руслана Юрьевна: эндодонтист-терапевт\n• Ткач Тарас Иосифович: терапевт\n• Вахламова Дарья Александровна: терапевт, детский стоматолог\n• Попович Селия Васильевна: терапевт, детский стоматолог',
-  payment:`Условия оплаты, скидки и рассрочку лучше уточнить у администратора: ${PHONE}.`,
-  services:'Делаем диагностику, гигиену, лечение под микроскопом и каналов, хирургию и имплантацию, протезирование, ортодонтию, лечение под седацией и скайсы. Что вас интересует?',
-  duration:`Длительность зависит от случая, врач скажет после осмотра. Уточнить: ${PHONE}.`,
-  which:'Зависит от процедуры. Выберите раздел ниже или напишите, что нужно: например, «чистка», «пломба», «имплант».',
-  after:'Точную стоимость врач назовёт после осмотра.',
-  unknown:`Не уверен, что правильно понял. Напишите немного иначе, выберите тему ниже или позвоните: ${PHONE}.`,
-  sinus:`Да, клиника делает синус-лифтинг и гингивопластику. Цены на сайте не указаны, уточните: ${PHONE}.`,health:`Обязательно скажите об этом врачу ещё до лечения. Позвоните, чтобы обсудить: ${PHONE}.`,smile:`Для красивой улыбки есть чистка, отбеливание, виниры, брекеты и скайсы. Что вам ближе?`,
-  b:{book:'Записаться',call:'Позвонить',map1:'Маршрут: Верхнее Водяное',map2:'Маршрут: Тячев',tg:'Telegram',price:'Цены',pain:'Болит зуб',addr:'Адреса',clean:'Чистка',fill:'Пломба',impl:'Имплант',rem:'Удаление',braces:'Брекеты',crown:'Коронка'}},
  en:{cur:'UAH',hi:'Hello! How can I help: prices, booking, addresses, or does something hurt?',thx:'You are welcome! Ask me anything else.',bye:'See you! Have a nice day.',
   emergency:'This can be dangerous. Call 112 (or 103) right now, do not wait for a chat reply.',
   meds:`I can't advise on medicines or doses: ask a doctor or pharmacist. Call us: ${PHONE}. If it is hard to breathe or swallow, call 112.`,
@@ -225,13 +206,12 @@ function priceText(e,lang,words){
 
 const U={
  uk:[`Набряк або температура потребують уваги одразу. Зателефонуйте зараз: ${PHONE}. Якщо важко дихати чи ковтати, телефонуйте 103.`,`Щоб скасувати чи перенести запис, зателефонуйте: ${PHONE}.`,`Про паркування на сайті нічого не сказано, уточніть телефоном: ${PHONE}.`,`Зламаний зуб краще показати лікарю якнайшвидше, зателефонуйте: ${PHONE}.`],
- ru:[`Отёк или температура требуют внимания сразу. Позвоните сейчас: ${PHONE}. Если трудно дышать или глотать, звоните 103.`,`Чтобы отменить или перенести запись, позвоните: ${PHONE}.`,`О парковке на сайте ничего не сказано, уточните по телефону: ${PHONE}.`,`Сломанный зуб лучше показать врачу как можно скорее, позвоните: ${PHONE}.`],
  en:[`Swelling or fever needs attention right away. Please call now: ${PHONE}. If it is hard to breathe or swallow, call 103 or 112.`,`To cancel or move a visit, please call ${PHONE}.`,`The website says nothing about parking, please ask by phone: ${PHONE}.`,`A broken tooth should be seen as soon as possible, please call ${PHONE}.`],
  ro:[`Umflătura sau febra cer atenție imediată. Sunați acum: ${PHONE}. Dacă respirați sau înghițiți greu, sunați la 112.`,`Pentru a anula sau muta programarea, sunați la ${PHONE}.`,`Site-ul nu spune nimic despre parcare, întrebați la telefon: ${PHONE}.`,`Un dinte rupt trebuie văzut cât mai repede, sunați la ${PHONE}.`],
  hu:[`A duzzanat vagy láz azonnali figyelmet igényel. Hívjon most: ${PHONE}. Ha nehezen lélegzik vagy nyel, hívja a 112-t.`,`Az időpont lemondásához vagy módosításához hívja: ${PHONE}.`,`A parkolásról a honlap nem ír, kérdezze meg telefonon: ${PHONE}.`,`A törött fogat minél előbb meg kell mutatni, hívja: ${PHONE}.`]};
 const ctx={lang:null,ent:null};
 function reply(raw){
- const lang=detect(raw,ctx.lang);ctx.lang=lang;const t=T[lang],b=t.b;
+ let lang=detect(raw,ctx.lang);if(lang==='ru')lang='uk';ctx.lang=lang;const t=T[lang],b=t.b;
  const words=fold(raw).replace(/[^a-zа-я0-9]+/g,' ').trim().split(' ').filter(Boolean);
  // «не болить», «не боюсь», «doesn't hurt»: заперечення знімає біль і страх
  const NEG=/^(не|not|no|dont|doesnt|nu|nem|ne)$/;let negated=false;

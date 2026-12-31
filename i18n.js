@@ -1,12 +1,12 @@
 // мова інтерфейсу: ключем є український текст
-const LANGS={uk:['UA','Українська'],ru:['RU','Русский'],en:['EN','English']};
+const LANGS={uk:['UA','Українська'],en:['EN','English']};
 let lang=LANGS[store.get('nd_lang')]?store.get('nd_lang'):'uk';
 const I18N={};__DICT__.forEach(r=>I18N[r[0]]=r);
-const PRE=['Додати в план: ','Прибрати з плану: ','Збільшити фото: '],PRET={'Додати в план: ':['Добавить в план: ','Add to plan: '],'Прибрати з плану: ':['Убрать из плана: ','Remove from plan: '],'Збільшити фото: ':['Увеличить фото: ','Enlarge photo: ']};
-function tr(s){if(lang==='uk'||!s)return s;const i=lang==='ru'?1:2,m=String(s).match(/^(\s*)([\s\S]*?)(\s*)$/),t=m[2].replace(/[ \t\r\n]+/g,' ');
+const PRE=['Додати в план: ','Прибрати з плану: ','Збільшити фото: '],PRET={'Додати в план: ':['Add to plan: '],'Прибрати з плану: ':['Remove from plan: '],'Збільшити фото: ':['Enlarge photo: ']};
+function tr(s){if(lang==='uk'||!s)return s;const i=1,m=String(s).match(/^(\s*)([\s\S]*?)(\s*)$/),t=m[2].replace(/[ \t\r\n]+/g,' ');
  let o=I18N[t]&&I18N[t][i];
  if(o==null){const p=PRE.find(x=>t.startsWith(x));
-  if(p)o=PRET[p][i-1]+tr(t.slice(p.length));
+  if(p)o=PRET[p][0]+tr(t.slice(p.length));
   else if(t.includes(', ')&&t.split(', ').every(x=>I18N[x]))o=t.split(', ').map(x=>I18N[x][i]).join(', ');
   else o=lang==='en'?t.replace(/грн/g,'UAH'):t}
  return m[1]+o+m[3]}
